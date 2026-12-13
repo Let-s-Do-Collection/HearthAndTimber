@@ -34,6 +34,8 @@ dependencies {
     modApi "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
     modApi "dev.architectury:architectury-fabric:${rootProject.architectury_version}"
     modImplementation("net.satisfy.foundation:foundation-fabric:${rootProject.foundation_version}") { transitive = false }
+    modImplementation "com.terraformersmc:modmenu:${rootProject.mod_menu_version}"
+    modApi("me.shedaniel.cloth:cloth-config-fabric:${rootProject.cloth_fabric_version}") { exclude group: "net.fabricmc.fabric-api" }
 
     runtimeOnly("org.antlr:antlr4-runtime:4.13.1")
     runtimeOnly("io.github.douira:glsl-transformer:3.0.0-pre3")
@@ -46,10 +48,11 @@ dependencies {
     modLocalRuntime("maven.modrinth:platform:BbIdNbF1")
     modLocalRuntime("maven.modrinth:lets-do-bloomingnature:IdlNUFbp")
     modLocalRuntime("maven.modrinth:biolith:aBinwigO")
-    modLocalRuntime("maven.modrinth:cloth-config:HpMb5wGb")
     modLocalRuntime("maven.modrinth:lets-do-alpine-whispers:XWGZqoG4")
     modLocalRuntime("maven.modrinth:lets-do-beachparty:jeZE0Qav")
-    modLocalRuntime("maven.modrinth:trinkets:JagCscwi")
+    modLocalRuntime("maven.modrinth:trinkets:JagCscwi") { transitive = false }
+    modLocalRuntime("org.ladysnake.cardinal-components-api:cardinal-components-base:6.1.3") { transitive = false }
+    modLocalRuntime("org.ladysnake.cardinal-components-api:cardinal-components-entity:6.1.3") { transitive = false }
     modLocalRuntime("maven.modrinth:lets-do-meadow:6SFe2fpE")
     modLocalRuntime("maven.modrinth:lets-do-vinery:PDi0T5xs")
 
@@ -112,6 +115,7 @@ modrinth {
     dependencies {
         required.project "lets-do-foundation"
         required.project "architectury-api"
+        required.project "cloth-config"
     }
 }
 
@@ -129,6 +133,7 @@ tasks.register("curseforge1397796", net.darkhax.curseforgegradle.TaskPublishCurs
     mainFile.addEnvironment("Client", "Server")
     mainFile.addRequirement("lets-do-foundation")
     mainFile.addRequirement("architectury-api")
+    mainFile.addRequirement("cloth-config")
 }
 
 tasks.register("releaseChangelog") {
@@ -162,7 +167,7 @@ tasks.register("releaseChangelog") {
         }
         if (current.toString().trim()) chunks << current.toString().trim()
 
-        def links = "[Modrinth](https://modrinth.com/mod/lets-do-hearth_and_timber)\n[CurseForge](https://www.curseforge.com/minecraft/mc-mods/lets-do-hearth_and_timber)"
+        def links = "[Modrinth](https://modrinth.com/mod/lets-do-hearth-timber)\n[CurseForge](https://www.curseforge.com/projects/1397796)"
         def messages = [[]]
         int messageSize = 0
         chunks.eachWithIndex { chunk, index ->
@@ -181,7 +186,7 @@ tasks.register("releaseChangelog") {
         messages.eachWithIndex { embeds, index ->
             def payload = [
                     username  : "[Let’s Do] Assistant",
-                    avatar_url: "https://raw.githubusercontent.com/Let-s-Do-Collection/hearth_and_timber/main/common/src/main/resources/pack.png",
+                    avatar_url: "https://raw.githubusercontent.com/Let-s-Do-Collection/HearthAndTimber/1.21.1/common/src/main/resources/pack.png",
                     embeds    : embeds
             ]
             if (index == 0) payload.content = "**${modName} ${versionLabel} has been released! 🎉**\n\nLearn about all changes and improvements below:".toString()

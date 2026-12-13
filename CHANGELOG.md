@@ -1,3 +1,12 @@
+[1.0.7]
+
+**Added**
+* Config for thatch weathering and sliding door speed, on Fabric through Mod Menu (now requires Cloth Config) and on NeoForge through the mod list
+* Config option to turn off Groutless Rubblestone generation in new chunks
+* Config option to turn off all blocks for the woods of other Let's Do mods, together with their recipes and loot
+
+***
+
 [1.0.6]
 
 **Added**

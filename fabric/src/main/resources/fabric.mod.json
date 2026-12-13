@@ -22,6 +22,9 @@
     ],
     "client": [
       "net.satisfy.hearth_and_timber.fabric.client.HearthAndTimberClientFabric"
+    ],
+    "modmenu": [
+      "net.satisfy.hearth_and_timber.fabric.core.config.ModMenu"
     ]
   },
   "mixins": [
@@ -32,7 +35,8 @@
     "fabric-api": "*",
     "minecraft": "1.21.1",
     "architectury": ">=13.0.8",
-    "foundation": ">=1.1.0"
+    "foundation": ">=1.1.0",
+    "cloth-config": "*"
   },
   "suggests": {
     "farm_and_charm": ">=1.0.0"

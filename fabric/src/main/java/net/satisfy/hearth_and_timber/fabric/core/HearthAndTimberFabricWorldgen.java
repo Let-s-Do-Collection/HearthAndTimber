@@ -12,6 +12,7 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.satisfy.hearth_and_timber.HearthAndTimber;
+import net.satisfy.hearth_and_timber.platform.PlatformHelper;
 
 import java.util.function.Predicate;
 
@@ -22,7 +23,9 @@ public final class HearthAndTimberFabricWorldgen {
     public static final ResourceKey<PlacedFeature> ORE_GROUTLESS_RUBBLESTONE = registerPlacedFeature("ore_groutless_rubblestone");
 
     public static void init() {
-        registerFeatureAdditions();
+        if (PlatformHelper.isRubblestoneGenerationEnabled()) {
+            registerFeatureAdditions();
+        }
     }
 
     public static void registerFeatureAdditions() {

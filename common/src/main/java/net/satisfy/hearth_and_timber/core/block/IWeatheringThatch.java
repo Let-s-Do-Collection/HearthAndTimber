@@ -25,12 +25,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.Property;
 import net.satisfy.hearth_and_timber.core.registry.ObjectRegistry;
+import net.satisfy.hearth_and_timber.platform.PlatformHelper;
 
 public interface IWeatheringThatch {
     Supplier<Block> getNextBlock();
 
     default void tickWeathering(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(18000) == 0) {
+        if (PlatformHelper.isThatchWeatheringEnabled() && random.nextInt(Math.max(1, PlatformHelper.getThatchWeatheringRarity())) == 0) {
             BlockState next = getNextState(state);
             if (next != null) level.setBlock(pos, next, 2);
         }

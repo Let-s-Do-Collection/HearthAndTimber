@@ -1,5 +1,6 @@
 package net.satisfy.hearth_and_timber.core.block.entity;
 
+import net.satisfy.hearth_and_timber.platform.PlatformHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -87,8 +88,10 @@ public class SlidingDoorBlockEntity extends BlockEntity {
         float target = be.open ? 1f : 0f;
         if (be.progress == target && be.velocity == 0f) return;
         float direction = be.open ? 1f : -1f;
-        be.velocity += direction * ACCELERATION;
-        be.velocity = Math.max(-MAX_SPEED, Math.min(MAX_SPEED, be.velocity));
+        float speedMultiplier = (float) PlatformHelper.getSlidingDoorSpeedMultiplier();
+        float maxSpeed = MAX_SPEED * speedMultiplier;
+        be.velocity += direction * ACCELERATION * speedMultiplier;
+        be.velocity = Math.max(-maxSpeed, Math.min(maxSpeed, be.velocity));
         be.progress += be.velocity * (1f - JOLT * railBump(be.progress));
         float impact = 0f;
         if (be.progress >= 1f) {
@@ -113,7 +116,7 @@ public class SlidingDoorBlockEntity extends BlockEntity {
             server.playSound(null, position, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 0.2f + speed * 4f, 0.55f + server.random.nextFloat() * 0.1f);
         }
         if (speed > 0.012f && (server.getGameTime() % 5L) == 0L) {
-            float ratio = speed / MAX_SPEED;
+            float ratio = speed / maxSpeed;
             server.playSound(null, position, SoundEvents.WOOD_STEP, SoundSource.BLOCKS, 0.12f + 0.22f * ratio, 0.5f + 0.2f * ratio);
             if (be.reinforced) server.playSound(null, position, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 0.08f + 0.12f * ratio, 0.6f);
         }

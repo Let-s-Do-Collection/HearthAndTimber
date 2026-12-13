@@ -1,6 +1,5 @@
 package net.satisfy.hearth_and_timber.core.registry;
 
-import dev.architectury.platform.Platform;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
@@ -9,6 +8,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.satisfy.hearth_and_timber.HearthAndTimber;
+import net.satisfy.hearth_and_timber.platform.PlatformHelper;
 
 import java.util.Map;
 
@@ -17,11 +17,11 @@ public class TabRegistry {
 
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(HearthAndTimber.MOD_ID, Registries.CREATIVE_MODE_TAB);
 
-    private static final boolean ALPINEWHISPERS_LOADED = Platform.isModLoaded("alpinewhispers");
-    private static final boolean BEACHPARTY_LOADED = Platform.isModLoaded("beachparty");
-    private static final boolean MEADOW_LOADED = Platform.isModLoaded("meadow");
-    private static final boolean VINERY_LOADED = Platform.isModLoaded("vinery");
-    private static final boolean BLOOMINGNATURE_LOADED = Platform.isModLoaded("bloomingnature");
+    private static final boolean ALPINEWHISPERS_LOADED = PlatformHelper.isCompatLoaded("alpinewhispers");
+    private static final boolean BEACHPARTY_LOADED = PlatformHelper.isCompatLoaded("beachparty");
+    private static final boolean MEADOW_LOADED = PlatformHelper.isCompatLoaded("meadow");
+    private static final boolean VINERY_LOADED = PlatformHelper.isCompatLoaded("vinery");
+    private static final boolean BLOOMINGNATURE_LOADED = PlatformHelper.isCompatLoaded("bloomingnature");
 
     public static final RegistrySupplier<CreativeModeTab> HEARTH_AND_TIMBER_TAB = CREATIVE_MODE_TABS.register("hearth_and_timber", () -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
             .icon(() -> new ItemStack(ObjectRegistry.SLIDING_BARN_DOOR.get()))

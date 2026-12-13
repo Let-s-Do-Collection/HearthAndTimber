@@ -1,6 +1,5 @@
 package net.satisfy.hearth_and_timber.core.registry;
 
-import dev.architectury.platform.Platform;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrySupplier;
@@ -43,6 +42,7 @@ import net.satisfy.hearth_and_timber.core.block.WindowCasingBlock;
 import net.satisfy.hearth_and_timber.core.block.WoodenBoardBlock;
 import net.satisfy.hearth_and_timber.core.item.FrameworkBlockItem;
 import net.satisfy.hearth_and_timber.core.util.GeneralUtil;
+import net.satisfy.hearth_and_timber.platform.PlatformHelper;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -284,7 +284,7 @@ public final class ObjectRegistry {
                 new CompatWood("alpinewhispers", "arolla_pine", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.COLOR_BLACK)
         };
 
-        if (Platform.isModLoaded("bloomingnature")) {
+        if (PlatformHelper.isCompatLoaded("bloomingnature")) {
             resolvedCompatWoods = concat(resolvedCompatWoods, new CompatWood[]{
                     new CompatWood("bloomingnature", "aspen", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
                     new CompatWood("bloomingnature", "larch", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
@@ -303,7 +303,7 @@ public final class ObjectRegistry {
         compatWoods = resolvedCompatWoods;
 
         for (CompatWood compatWood : compatWoods) {
-            if (!Platform.isModLoaded(compatWood.namespace)) {
+            if (!PlatformHelper.isCompatLoaded(compatWood.namespace)) {
                 continue;
             }
 
