@@ -1,3 +1,46 @@
+[1.0.6]
+
+**Added**
+* Reinforced Support Beams: right-clicking a straight Support beam with a Board now lays boards on top while keeping the beam shape
+* Railings have a fourth stage without a handrail
+* Window Casings now close their inner corners when placed in an L-shape
+
+**Fixed**
+* Straight Support beams turning into the L-shaped reinforced Support when right-clicked with a Board
+* Board texture on reinforced Supports meeting with mismatched edges when neighboring Supports face opposite directions
+* Axe changing the hidden shape of reinforced Supports, so they came back in a different shape once the boards were removed
+* Reinforced Support hitbox not matching its model
+* Reinforcing a Support not using up a Board. It now costs one Board of the same wood, which is given back when the boards are removed or the Support is broken
+* Compat Boards dropping only one Board regardless of how many were stacked
+* Sliding Doors not dropping when broken by explosions, commands or pistons, Reinforced Sliding Doors never giving back their Iron Ingot, and Sliding Doors dropping in Creative mode
+* Sliding Doors floating when the block below is removed
+* Sliding Doors showing a missing texture after being changed to Cherry or Bamboo wood
+* Sliding Door animation being choppy and tied to the system clock. It now keeps its position when the world is reloaded
+* Sliding Door dust appearing in the wrong place for Stable Doors and for doors facing east or west
+* Framework Extension having no name, no loot, not being mineable with an axe and being placeable inside players and mobs
+* Window Casing flower pots disappearing when the casing was broken or its bottom removed, and flowers coming back after switching the casing in Creative mode
+* Mossy Splitstone Path turning into regular Splitstone
+* Compat blocks getting wrong properties or map colors depending on mod load order
+* Thatch using up Water Bottles and Wheat in Creative mode and losing the empty bottle when the inventory was full
+* Rubble conversion only working with vanilla pickaxes, it now works with any pickaxe
+* Arolla Pine Shingle Stairs tag using the wrong namespace
+* Compat Shingle Slabs and Stairs being in different block and item tags
+* Stonecutting recipes containing an unused count field
+* Fabric allowing Minecraft versions other than 1.21.1
+* NeoForge using an outdated resource pack format
+
+**Changed**
+* Sliding Doors now move like heavy old wooden doors: they start slowly, rumble over the rail joints, hit the stop with a thud and bounce back slightly. Dust trickles from the rail on impact, and Reinforced Sliding Doors rattle with iron
+* License is now All Rights Reserved on both platforms
+* Farm & Charm is now listed as an optional dependency on NeoForge
+* Updated to Foundation 1.1.0
+* Foundation is no longer bundled inside the mod. It is now a separate required download that Modrinth and CurseForge install automatically
+* The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
+* Boards no longer reinforce extended Supports or Supports without the brace, they are placed normally instead
+* Existing Window Casings lose empty Flower Pots and bottoms toggled with an Axe after updating, and show their full frame until a block next to them changes
+
+***
+
 [1.0.5]
 
 **Fixed**

@@ -14,9 +14,38 @@ import org.jetbrains.annotations.NotNull;
 
 public class WindowCasingBlockEntity extends BlockEntity {
     private ItemStack flower = ItemStack.EMPTY;
+    private boolean skipDrops;
+    private boolean pot;
+    private boolean bottomToggled;
 
     public WindowCasingBlockEntity(BlockPos pos, BlockState state) {
         super(EntityTypeRegistry.WINDOW_CASING_BLOCK_ENTITY.get(), pos, state);
+    }
+
+    public void skipDrops() {
+        skipDrops = true;
+    }
+
+    public boolean shouldDrop() {
+        return !skipDrops;
+    }
+
+    public boolean hasPot() {
+        return pot;
+    }
+
+    public void setPot(boolean pot) {
+        this.pot = pot;
+        setChanged();
+    }
+
+    public boolean isBottomToggled() {
+        return bottomToggled;
+    }
+
+    public void setBottomToggled(boolean bottomToggled) {
+        this.bottomToggled = bottomToggled;
+        setChanged();
     }
 
     public ItemStack getFlower() {
@@ -32,6 +61,8 @@ public class WindowCasingBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider provider) {
         super.loadAdditional(tag, provider);
         flower = tag.contains("Flower") ? ItemStack.parseOptional(provider, tag.getCompound("Flower")) : ItemStack.EMPTY;
+        pot = tag.contains("Pot") ? tag.getBoolean("Pot") : !flower.isEmpty();
+        bottomToggled = tag.getBoolean("BottomToggled");
     }
 
     @Override
@@ -40,6 +71,8 @@ public class WindowCasingBlockEntity extends BlockEntity {
         if (!flower.isEmpty()) {
             tag.put("Flower", flower.save(provider, new CompoundTag()));
         }
+        tag.putBoolean("Pot", pot);
+        tag.putBoolean("BottomToggled", bottomToggled);
     }
 
     @Override

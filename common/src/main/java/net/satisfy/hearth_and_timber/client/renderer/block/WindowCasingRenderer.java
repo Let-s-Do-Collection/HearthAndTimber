@@ -21,7 +21,7 @@ public class WindowCasingRenderer implements BlockEntityRenderer<WindowCasingBlo
     @Override
     public void render(WindowCasingBlockEntity be, float partialTick, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = be.getBlockState();
-        if (!state.hasProperty(WindowCasingBlock.FLOWER_POT) || !state.getValue(WindowCasingBlock.FLOWER_POT)) {
+        if (!be.hasPot() || !state.hasProperty(WindowCasingBlock.FACING)) {
             return;
         }
 

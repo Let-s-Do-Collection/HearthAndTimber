@@ -55,8 +55,7 @@ public interface IWeatheringThatch {
                 BlockState target = copyMatching(state, next.defaultBlockState());
                 if (!level.isClientSide) {
                     level.setBlock(pos, target, 2);
-                    stack.shrink(1);
-                    player.addItem(new ItemStack(Items.GLASS_BOTTLE));
+                    player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(Items.GLASS_BOTTLE)));
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -69,7 +68,7 @@ public interface IWeatheringThatch {
                 BlockState target = copyMatching(state, base.defaultBlockState());
                 if (!level.isClientSide) {
                     level.setBlock(pos, target, 2);
-                    stack.shrink(1);
+                    if (!player.getAbilities().instabuild) stack.shrink(1);
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }

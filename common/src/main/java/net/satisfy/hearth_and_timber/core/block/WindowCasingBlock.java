@@ -32,6 +32,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
@@ -47,12 +48,7 @@ import java.util.List;
 public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, EntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    public static final BooleanProperty TOP = BooleanProperty.create("top");
-    public static final BooleanProperty BOTTOM = BooleanProperty.create("bottom");
-    public static final BooleanProperty LEFT = BooleanProperty.create("left");
-    public static final BooleanProperty RIGHT = BooleanProperty.create("right");
-    public static final BooleanProperty BOTTOM_TOGGLE = BooleanProperty.create("bottom_toggle");
-    public static final BooleanProperty FLOWER_POT = BooleanProperty.create("flower_pot");
+    public static final EnumProperty<WindowCasingFrame> FRAME = EnumProperty.create("frame", WindowCasingFrame.class);
 
     private static final VoxelShape POT_N = Block.box(5, 0, 9, 11, 6, 15);
     private static final VoxelShape POT_S = Block.box(5, 0, 1, 11, 6, 7);
@@ -89,12 +85,7 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         registerDefaultState(stateDefinition.any()
                 .setValue(FACING, Direction.NORTH)
                 .setValue(WATERLOGGED, false)
-                .setValue(TOP, true)
-                .setValue(BOTTOM, true)
-                .setValue(LEFT, true)
-                .setValue(RIGHT, true)
-                .setValue(BOTTOM_TOGGLE, false)
-                .setValue(FLOWER_POT, false));
+                .setValue(FRAME, WindowCasingFrame.TOP_BOTTOM_LEFT_RIGHT));
     }
 
     @Override
@@ -102,12 +93,7 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         BlockState state = defaultBlockState()
                 .setValue(FACING, context.getHorizontalDirection().getOpposite())
                 .setValue(WATERLOGGED, context.getLevel().getFluidState(context.getClickedPos()).getType() == Fluids.WATER)
-                .setValue(TOP, true)
-                .setValue(BOTTOM, true)
-                .setValue(LEFT, true)
-                .setValue(RIGHT, true)
-                .setValue(BOTTOM_TOGGLE, false)
-                .setValue(FLOWER_POT, false);
+                .setValue(FRAME, WindowCasingFrame.TOP_BOTTOM_LEFT_RIGHT);
         return updateConnections(state, context.getLevel(), context.getClickedPos());
     }
 
@@ -116,7 +102,11 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         if (state.getValue(WATERLOGGED)) {
             level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return updateConnections(state, level, pos);
+        BlockState updated = updateConnections(state, level, pos);
+        if (!updated.getValue(FRAME).bottom() && hasPot(level, pos) && level instanceof Level realLevel && !realLevel.isClientSide) {
+            removePot(realLevel, pos, true);
+        }
+        return updated;
     }
 
     private boolean isConnected(LevelAccessor level, BlockPos pos, Direction facing) {
@@ -129,67 +119,93 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         return below.getBlock() instanceof WindowCasingBlock && below.getValue(FACING) == facing;
     }
 
+    private static @Nullable WindowCasingBlockEntity casing(BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof WindowCasingBlockEntity windowCasingBlockEntity ? windowCasingBlockEntity : null;
+    }
+
+    private static boolean hasPot(BlockGetter level, BlockPos pos) {
+        WindowCasingBlockEntity windowCasingBlockEntity = casing(level, pos);
+        return windowCasingBlockEntity != null && windowCasingBlockEntity.hasPot();
+    }
+
+    private static boolean isBottomToggled(BlockGetter level, BlockPos pos) {
+        WindowCasingBlockEntity windowCasingBlockEntity = casing(level, pos);
+        return windowCasingBlockEntity != null && windowCasingBlockEntity.isBottomToggled();
+    }
+
+    private static Direction leftOf(Direction facing) {
+        return facing.getClockWise();
+    }
+
     private BlockState updateConnections(BlockState state, LevelAccessor level, BlockPos pos) {
         Direction facing = state.getValue(FACING);
+        Direction leftDir = leftOf(facing);
+        Direction rightDir = leftDir.getOpposite();
 
-        boolean north = isConnected(level, pos.north(), facing);
-        boolean east = isConnected(level, pos.east(), facing);
-        boolean south = isConnected(level, pos.south(), facing);
-        boolean west = isConnected(level, pos.west(), facing);
         boolean up = isConnected(level, pos.above(), facing);
+        boolean down = hasSameBelow(level, pos, facing);
+        boolean leftConnected = isConnected(level, pos.relative(leftDir), facing);
+        boolean rightConnected = isConnected(level, pos.relative(rightDir), facing);
 
-        boolean bottom = state.getValue(BOTTOM);
-        if (!state.getValue(BOTTOM_TOGGLE)) {
-            bottom = !hasSameBelow(level, pos, facing);
+        boolean bottom = state.getValue(FRAME).bottom();
+        if (!isBottomToggled(level, pos)) {
+            bottom = !down;
         }
 
-        boolean top;
-        boolean left;
-        boolean right;
+        boolean innerTopLeft = up && leftConnected && !isConnected(level, pos.above().relative(leftDir), facing);
+        boolean innerTopRight = up && rightConnected && !isConnected(level, pos.above().relative(rightDir), facing);
+        boolean innerBottomLeft = !bottom && down && leftConnected && !isConnected(level, pos.below().relative(leftDir), facing);
+        boolean innerBottomRight = !bottom && down && rightConnected && !isConnected(level, pos.below().relative(rightDir), facing);
 
-        if (facing == Direction.NORTH) {
-            top = !up;
-            left = !east;
-            right = !west;
-        } else if (facing == Direction.SOUTH) {
-            top = !up;
-            left = !west;
-            right = !east;
-        } else if (facing == Direction.EAST) {
-            top = !up;
-            left = !south;
-            right = !north;
-        } else {
-            top = !up;
-            left = !north;
-            right = !south;
+        return state.setValue(FRAME, WindowCasingFrame.of(!up, bottom, !leftConnected, !rightConnected, innerTopLeft, innerTopRight, innerBottomLeft, innerBottomRight));
+    }
+
+    private void refreshDiagonals(Level level, BlockPos pos, Direction facing) {
+        Direction leftDir = leftOf(facing);
+        for (BlockPos vertical : new BlockPos[]{pos.above(), pos.below()}) {
+            for (Direction side : new Direction[]{leftDir, leftDir.getOpposite()}) {
+                BlockPos diagonal = vertical.relative(side);
+                BlockState other = level.getBlockState(diagonal);
+                if (other.getBlock() instanceof WindowCasingBlock casing && other.getValue(FACING) == facing) {
+                    BlockState updated = casing.updateConnections(other, level, diagonal);
+                    if (updated != other) {
+                        level.setBlock(diagonal, updated, Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
         }
+    }
 
-        return state
-                .setValue(TOP, top)
-                .setValue(LEFT, left)
-                .setValue(RIGHT, right)
-                .setValue(BOTTOM, bottom);
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
+        super.onPlace(state, level, pos, oldState, movedByPiston);
+        if (!level.isClientSide && !oldState.is(state.getBlock())) {
+            refreshDiagonals(level, pos, state.getValue(FACING));
+        }
     }
 
     @Override
     public @NotNull ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (stack.is(Items.FLOWER_POT)) {
-            if (state.getValue(FLOWER_POT)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            if (!state.getValue(BOTTOM)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (hasPot(level, pos)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            if (!state.getValue(FRAME).bottom()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             if (hit.getDirection() != state.getValue(FACING)) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
             double hitY = hit.getLocation().y - pos.getY();
             if (hitY >= 0.5) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
 
             if (!level.isClientSide) {
-                level.setBlock(pos, state.setValue(FLOWER_POT, true), Block.UPDATE_CLIENTS);
-                if (!player.getAbilities().instabuild) stack.shrink(1);
+                WindowCasingBlockEntity windowCasingBlockEntity = casing(level, pos);
+                if (windowCasingBlockEntity != null) {
+                    windowCasingBlockEntity.setPot(true);
+                    level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
+                    if (!player.getAbilities().instabuild) stack.shrink(1);
+                }
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (state.getValue(FLOWER_POT) && stack.is(ItemTags.SMALL_FLOWERS)) {
+        if (hasPot(level, pos) && stack.is(ItemTags.SMALL_FLOWERS)) {
             if (!level.isClientSide) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof WindowCasingBlockEntity windowCasingBlockEntity && windowCasingBlockEntity.getFlower().isEmpty()) {
@@ -214,21 +230,19 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 
-        boolean newBottom = !state.getValue(BOTTOM);
-
-        BlockState newState = state
-                .setValue(BOTTOM, newBottom)
-                .setValue(BOTTOM_TOGGLE, true);
-
-        if (!newBottom && state.getValue(FLOWER_POT)) {
-            newState = newState.setValue(FLOWER_POT, false);
-            if (!level.isClientSide) {
-                dropPotContents(level, pos, player);
-            }
-        }
+        boolean newBottom = !state.getValue(FRAME).bottom();
 
         if (!level.isClientSide) {
+            WindowCasingBlockEntity windowCasingBlockEntity = casing(level, pos);
+            if (windowCasingBlockEntity != null) {
+                windowCasingBlockEntity.setBottomToggled(true);
+            }
+            if (!newBottom && hasPot(level, pos)) {
+                removePot(level, pos, !player.getAbilities().instabuild);
+            }
+            BlockState newState = updateConnections(state.setValue(FRAME, state.getValue(FRAME).withBottom(newBottom)), level, pos);
             level.setBlock(pos, newState, Block.UPDATE_CLIENTS);
+            level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
             if (level instanceof ServerLevel serverLevel) {
                 serverLevel.levelEvent(2001, pos, Block.getId(state));
             }
@@ -237,24 +251,40 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private void dropPotContents(Level level, BlockPos pos, @Nullable Player player) {
-        if (player != null && player.getAbilities().instabuild) return;
+    private void removePot(Level level, BlockPos pos, boolean drop) {
         if (level.getBlockEntity(pos) instanceof WindowCasingBlockEntity windowCasingBlockEntity) {
             ItemStack flower = windowCasingBlockEntity.getFlower();
-            if (!flower.isEmpty()) {
-                Block.popResource(level, pos, flower);
-                windowCasingBlockEntity.setFlower(ItemStack.EMPTY);
+            if (drop && !flower.isEmpty()) {
+                Block.popResource(level, pos, flower.copy());
             }
+            windowCasingBlockEntity.setFlower(ItemStack.EMPTY);
+            windowCasingBlockEntity.setPot(false);
+            BlockState current = level.getBlockState(pos);
+            level.sendBlockUpdated(pos, current, current, Block.UPDATE_CLIENTS);
         }
-        Block.popResource(level, pos, new ItemStack(Items.FLOWER_POT));
+        if (drop) {
+            Block.popResource(level, pos, new ItemStack(Items.FLOWER_POT));
+        }
     }
 
     @Override
-    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (state.getValue(FLOWER_POT) && !level.isClientSide) {
-            dropPotContents(level, pos, player);
+    public @NotNull BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (!level.isClientSide && player.getAbilities().instabuild && level.getBlockEntity(pos) instanceof WindowCasingBlockEntity windowCasingBlockEntity) {
+            windowCasingBlockEntity.skipDrops();
         }
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!level.isClientSide && !state.is(newState.getBlock())
+                && level.getBlockEntity(pos) instanceof WindowCasingBlockEntity windowCasingBlockEntity && windowCasingBlockEntity.hasPot() && windowCasingBlockEntity.shouldDrop()) {
+            removePot(level, pos, true);
+        }
+        if (!level.isClientSide && !state.is(newState.getBlock())) {
+            refreshDiagonals(level, pos, state.getValue(FACING));
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
     @Override
@@ -265,35 +295,37 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
     @Override
     public @NotNull VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction facing = state.getValue(FACING);
+        WindowCasingFrame frame = state.getValue(FRAME);
+        boolean pot = hasPot(level, pos);
         VoxelShape shape = Shapes.empty();
 
         if (facing == Direction.NORTH) {
-            if (state.getValue(LEFT)) shape = Shapes.or(shape, NORTH_LEFT);
-            if (state.getValue(RIGHT)) shape = Shapes.or(shape, NORTH_RIGHT);
-            if (state.getValue(TOP)) shape = Shapes.or(shape, NORTH_TOP);
-            if (state.getValue(BOTTOM)) shape = Shapes.or(shape, NORTH_BOTTOM);
-            if (state.getValue(FLOWER_POT)) shape = Shapes.or(shape, POT_N);
+            if (frame.left()) shape = Shapes.or(shape, NORTH_LEFT);
+            if (frame.right()) shape = Shapes.or(shape, NORTH_RIGHT);
+            if (frame.top()) shape = Shapes.or(shape, NORTH_TOP);
+            if (frame.bottom()) shape = Shapes.or(shape, NORTH_BOTTOM);
+            if (pot) shape = Shapes.or(shape, POT_N);
             if (shape.isEmpty()) shape = NORTH_PLANE;
         } else if (facing == Direction.SOUTH) {
-            if (state.getValue(LEFT)) shape = Shapes.or(shape, SOUTH_LEFT);
-            if (state.getValue(RIGHT)) shape = Shapes.or(shape, SOUTH_RIGHT);
-            if (state.getValue(TOP)) shape = Shapes.or(shape, SOUTH_TOP);
-            if (state.getValue(BOTTOM)) shape = Shapes.or(shape, SOUTH_BOTTOM);
-            if (state.getValue(FLOWER_POT)) shape = Shapes.or(shape, POT_S);
+            if (frame.left()) shape = Shapes.or(shape, SOUTH_LEFT);
+            if (frame.right()) shape = Shapes.or(shape, SOUTH_RIGHT);
+            if (frame.top()) shape = Shapes.or(shape, SOUTH_TOP);
+            if (frame.bottom()) shape = Shapes.or(shape, SOUTH_BOTTOM);
+            if (pot) shape = Shapes.or(shape, POT_S);
             if (shape.isEmpty()) shape = SOUTH_PLANE;
         } else if (facing == Direction.EAST) {
-            if (state.getValue(LEFT)) shape = Shapes.or(shape, EAST_LEFT);
-            if (state.getValue(RIGHT)) shape = Shapes.or(shape, EAST_RIGHT);
-            if (state.getValue(TOP)) shape = Shapes.or(shape, EAST_TOP);
-            if (state.getValue(BOTTOM)) shape = Shapes.or(shape, EAST_BOTTOM);
-            if (state.getValue(FLOWER_POT)) shape = Shapes.or(shape, POT_E);
+            if (frame.left()) shape = Shapes.or(shape, EAST_LEFT);
+            if (frame.right()) shape = Shapes.or(shape, EAST_RIGHT);
+            if (frame.top()) shape = Shapes.or(shape, EAST_TOP);
+            if (frame.bottom()) shape = Shapes.or(shape, EAST_BOTTOM);
+            if (pot) shape = Shapes.or(shape, POT_E);
             if (shape.isEmpty()) shape = EAST_PLANE;
         } else if (facing == Direction.WEST) {
-            if (state.getValue(LEFT)) shape = Shapes.or(shape, WEST_LEFT);
-            if (state.getValue(RIGHT)) shape = Shapes.or(shape, WEST_RIGHT);
-            if (state.getValue(TOP)) shape = Shapes.or(shape, WEST_TOP);
-            if (state.getValue(BOTTOM)) shape = Shapes.or(shape, WEST_BOTTOM);
-            if (state.getValue(FLOWER_POT)) shape = Shapes.or(shape, POT_W);
+            if (frame.left()) shape = Shapes.or(shape, WEST_LEFT);
+            if (frame.right()) shape = Shapes.or(shape, WEST_RIGHT);
+            if (frame.top()) shape = Shapes.or(shape, WEST_TOP);
+            if (frame.bottom()) shape = Shapes.or(shape, WEST_BOTTOM);
+            if (pot) shape = Shapes.or(shape, POT_W);
             if (shape.isEmpty()) shape = WEST_PLANE;
         }
 
@@ -322,7 +354,7 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, WATERLOGGED, TOP, BOTTOM, LEFT, RIGHT, BOTTOM_TOGGLE, FLOWER_POT);
+        builder.add(FACING, WATERLOGGED, FRAME);
     }
 
     @Override

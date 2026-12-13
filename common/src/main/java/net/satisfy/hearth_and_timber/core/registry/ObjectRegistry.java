@@ -4,9 +4,7 @@ import dev.architectury.platform.Platform;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.Registrar;
 import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -45,6 +43,8 @@ import net.satisfy.hearth_and_timber.core.block.WindowCasingBlock;
 import net.satisfy.hearth_and_timber.core.block.WoodenBoardBlock;
 import net.satisfy.hearth_and_timber.core.item.FrameworkBlockItem;
 import net.satisfy.hearth_and_timber.core.util.GeneralUtil;
+
+import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -101,7 +101,7 @@ public final class ObjectRegistry {
     public static final RegistrySupplier<Block> SPLITSTONE = registerWithItem("splitstone", () -> new SplitstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE).sound(SoundType.DEEPSLATE).strength(3.0f, 6.0f).mapColor(MapColor.STONE), SPLITSTONE_PATH));
     public static final RegistrySupplier<Block> SPLITSTONE_STAIRS = registerWithItem("splitstone_stairs", () -> new StairBlock(SPLITSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE_STAIRS)));
     public static final RegistrySupplier<Block> SPLITSTONE_SLAB = registerWithItem("splitstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE_SLAB)));
-    public static final RegistrySupplier<Block> MOSSY_SPLITSTONE_PATH = registerWithItem("mossy_splitstone_path", () -> new SplitstonePathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE).sound(SoundType.DEEPSLATE).strength(2.5f, 6.0f).mapColor(MapColor.STONE).speedFactor(1.0625f)));
+    public static final RegistrySupplier<Block> MOSSY_SPLITSTONE_PATH = registerWithItem("mossy_splitstone_path", () -> new SplitstonePathBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE).sound(SoundType.DEEPSLATE).strength(2.5f, 6.0f).mapColor(MapColor.STONE).speedFactor(1.0625f), () -> ObjectRegistry.MOSSY_SPLITSTONE.get()));
     public static final RegistrySupplier<Block> MOSSY_SPLITSTONE = registerWithItem("mossy_splitstone", () -> new SplitstoneBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE).sound(SoundType.DEEPSLATE).strength(3.0f, 6.0f).mapColor(MapColor.STONE), MOSSY_SPLITSTONE_PATH));
     public static final RegistrySupplier<Block> MOSSY_SPLITSTONE_STAIRS = registerWithItem("mossy_splitstone_stairs", () -> new StairBlock(MOSSY_SPLITSTONE.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE_STAIRS)));
     public static final RegistrySupplier<Block> MOSSY_SPLITSTONE_SLAB = registerWithItem("mossy_splitstone_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.COBBLED_DEEPSLATE_SLAB)));
@@ -278,25 +278,25 @@ public final class ObjectRegistry {
 
     static {
         CompatWood[] resolvedCompatWoods = new CompatWood[]{
-                new CompatWood("beachparty", "palm", true),
-                new CompatWood("meadow", "pine", false),
-                new CompatWood("vinery", "dark_cherry", true),
-                new CompatWood("alpinewhispers", "arolla_pine", true)
+                new CompatWood("beachparty", "palm", true, Blocks.BAMBOO_PLANKS, Blocks.BAMBOO_PLANKS, null),
+                new CompatWood("meadow", "pine", false, Blocks.OAK_PLANKS, Blocks.OAK_LOG, null),
+                new CompatWood("vinery", "dark_cherry", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_RED),
+                new CompatWood("alpinewhispers", "arolla_pine", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.COLOR_BLACK)
         };
 
         if (Platform.isModLoaded("bloomingnature")) {
             resolvedCompatWoods = concat(resolvedCompatWoods, new CompatWood[]{
-                    new CompatWood("bloomingnature", "aspen", true),
-                    new CompatWood("bloomingnature", "larch", true),
-                    new CompatWood("bloomingnature", "baobab", true),
-                    new CompatWood("bloomingnature", "cypress", true),
-                    new CompatWood("bloomingnature", "ebony", true),
-                    new CompatWood("bloomingnature", "chestnut", true),
-                    new CompatWood("bloomingnature", "fan_palm", true),
-                    new CompatWood("bloomingnature", "fir", true),
-                    new CompatWood("bloomingnature", "swamp_oak", true),
-                    new CompatWood("bloomingnature", "swamp_cypress", true),
-                    new CompatWood("bloomingnature", "cactus", true)
+                    new CompatWood("bloomingnature", "aspen", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "larch", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "baobab", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "cypress", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "ebony", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "chestnut", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "fan_palm", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "fir", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "swamp_oak", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "swamp_cypress", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE),
+                    new CompatWood("bloomingnature", "cactus", true, Blocks.OAK_PLANKS, Blocks.OAK_LOG, MapColor.TERRACOTTA_ORANGE)
             });
         }
 
@@ -307,23 +307,20 @@ public final class ObjectRegistry {
                 continue;
             }
 
-            Block plankBlock = getOptionalBlock(compatWood.namespace, compatWood.woodName + "_planks", Blocks.OAK_PLANKS);
-            Block logBlock = getOptionalBlock(compatWood.namespace, compatWood.woodName + "_log", Blocks.OAK_LOG);
-
-            RegistrySupplier<Block> shingles = registerWithItem(compatWood.woodName + "_shingles", () -> new Block(BlockBehaviour.Properties.ofFullCopy(plankBlock).sound(SoundType.WOOD).strength(2.0f, 3.0f)));
+            RegistrySupplier<Block> shingles = registerWithItem(compatWood.woodName + "_shingles", () -> new Block(compatWood.plankProperties().sound(SoundType.WOOD).strength(2.0f, 3.0f)));
             COMPAT_SHINGLES.put(compatWood.woodName, shingles);
 
-            COMPAT_SHINGLE_STAIRS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_shingle_stairs", () -> new StairBlock(shingles.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(plankBlock))));
-            COMPAT_SHINGLE_SLAB.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_shingle_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(plankBlock))));
+            COMPAT_SHINGLE_STAIRS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_shingle_stairs", () -> new StairBlock(shingles.get().defaultBlockState(), compatWood.plankProperties())));
+            COMPAT_SHINGLE_SLAB.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_shingle_slab", () -> new SlabBlock(compatWood.plankProperties())));
 
             if (compatWood.includeBeam) {
-                COMPAT_BEAMS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_beam", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(logBlock).sound(SoundType.WOOD))));
+                COMPAT_BEAMS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_beam", () -> new RotatedPillarBlock(compatWood.logProperties().sound(SoundType.WOOD))));
             }
 
-            COMPAT_SUPPORTS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_support", () -> new SupportBlock(BlockBehaviour.Properties.ofFullCopy(plankBlock))));
-            COMPAT_PILLARS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_pillar", () -> new PillarBlock(BlockBehaviour.Properties.ofFullCopy(plankBlock))));
-            COMPAT_RAILINGS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_railing", () -> new RailingBlock(plankBlock.defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(plankBlock).noOcclusion())));
-            COMPAT_WINDOW_CASINGS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_window_casing", () -> new WindowCasingBlock(BlockBehaviour.Properties.ofFullCopy(plankBlock).noOcclusion())));
+            COMPAT_SUPPORTS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_support", () -> new SupportBlock(compatWood.plankProperties())));
+            COMPAT_PILLARS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_pillar", () -> new PillarBlock(compatWood.plankProperties())));
+            COMPAT_RAILINGS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_railing", () -> new RailingBlock(compatWood.plankTemplate().defaultBlockState(), compatWood.plankProperties().noOcclusion())));
+            COMPAT_WINDOW_CASINGS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_window_casing", () -> new WindowCasingBlock(compatWood.plankProperties().noOcclusion())));
             COMPAT_BOARDS.put(compatWood.woodName, registerWithItem(compatWood.woodName + "_board", WoodenBoardBlock::new));
         }
 
@@ -358,15 +355,15 @@ public final class ObjectRegistry {
         return result;
     }
 
-    private static Block getOptionalBlock(String namespace, String path, Block fallback) {
-        ResourceLocation resourceLocation = ResourceLocation.fromNamespaceAndPath(namespace, path);
-        Block resolvedBlock = BuiltInRegistries.BLOCK.get(resourceLocation);
-        if (resolvedBlock != Blocks.AIR) {
-            return resolvedBlock;
+    private record CompatWood(String namespace, String woodName, boolean includeBeam, Block plankTemplate, Block logTemplate, @Nullable MapColor mapColor) {
+        BlockBehaviour.Properties plankProperties() {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(plankTemplate);
+            return mapColor == null ? properties : properties.mapColor(mapColor);
         }
-        return fallback;
-    }
 
-    private record CompatWood(String namespace, String woodName, boolean includeBeam) {
+        BlockBehaviour.Properties logProperties() {
+            BlockBehaviour.Properties properties = BlockBehaviour.Properties.ofFullCopy(logTemplate);
+            return mapColor == null ? properties : properties.mapColor(mapColor);
+        }
     }
 }

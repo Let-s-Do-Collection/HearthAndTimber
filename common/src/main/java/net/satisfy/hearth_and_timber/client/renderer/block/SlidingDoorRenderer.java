@@ -18,14 +18,10 @@ import net.satisfy.hearth_and_timber.core.block.SlidingHayloftDoorBlock;
 import net.satisfy.hearth_and_timber.core.block.SlidingStableDoorBlock;
 import net.satisfy.hearth_and_timber.core.block.entity.SlidingDoorBlockEntity;
 
-import java.util.Map;
-import java.util.WeakHashMap;
-
 public class SlidingDoorRenderer implements BlockEntityRenderer<SlidingDoorBlockEntity> {
     private final SlidingHayloftDoorModel hayloftModel;
     private final SlidingBarnDoorModel barnModel;
     private final SlidingStableDoorModel stableModel;
-    private final Map<SlidingDoorBlockEntity, Float> slideCache = new WeakHashMap<>();
 
     public SlidingDoorRenderer(BlockEntityRendererProvider.Context context) {
         this.hayloftModel = new SlidingHayloftDoorModel(context.bakeLayer(SlidingHayloftDoorModel.LAYER_LOCATION));
@@ -139,13 +135,7 @@ public class SlidingDoorRenderer implements BlockEntityRenderer<SlidingDoorBlock
             }
         }
 
-        float max = isStable(state) ? (13f / 16f) : (26f / 16f);
-        float rawSlide = be.getSlide();
-        float previous = slideCache.getOrDefault(be, rawSlide);
-        float smoothed = previous + (rawSlide - previous) * 0.35F;
-        slideCache.put(be, smoothed);
-
-        float distance = smoothed * max;
+        float distance = be.getSlide(pt) * SlidingDoorBlockEntity.maxDistance(state);
         Direction lateral = right ? facing.getClockWise() : facing.getCounterClockWise();
         double offsetX = 0.0;
         double offsetZ = 0.0;

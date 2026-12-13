@@ -25,14 +25,15 @@ import java.util.function.Supplier;
 public class SplitstonePathBlock extends Block {
     public static final MapCodec<SplitstonePathBlock> CODEC = simpleCodec(SplitstonePathBlock::new);
     private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
-    private Supplier<Block> base = () -> ObjectRegistry.SPLITSTONE.get();
+    private final Supplier<Block> base;
 
     public SplitstonePathBlock(BlockBehaviour.Properties properties) {
-        super(properties);
+        this(properties, () -> ObjectRegistry.SPLITSTONE.get());
     }
 
-    public void setBase(Supplier<Block> supplier) {
-        this.base = supplier;
+    public SplitstonePathBlock(BlockBehaviour.Properties properties, Supplier<Block> base) {
+        super(properties);
+        this.base = base;
     }
 
     @Override

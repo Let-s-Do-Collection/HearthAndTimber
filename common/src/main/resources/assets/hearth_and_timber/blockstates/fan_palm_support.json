@@ -1,18 +1,33 @@
 {
   "variants": {
-    "reinforced=true,facing=north": {
+    "reinforced=true,facing=north,connected=false": {
       "model": "hearth_and_timber:block/fan_palm_support_reinforced"
     },
-    "reinforced=true,facing=south": {
-      "model": "hearth_and_timber:block/fan_palm_support_reinforced",
+    "reinforced=true,facing=north,connected=true": {
+      "model": "hearth_and_timber:block/fan_palm_support_connected_reinforced"
+    },
+    "reinforced=true,facing=south,connected=false": {
+      "model": "hearth_and_timber:block/fan_palm_support_reinforced_flipped",
       "y": 180
     },
-    "reinforced=true,facing=west": {
-      "model": "hearth_and_timber:block/fan_palm_support_reinforced",
+    "reinforced=true,facing=south,connected=true": {
+      "model": "hearth_and_timber:block/fan_palm_support_connected_reinforced_flipped",
+      "y": 180
+    },
+    "reinforced=true,facing=west,connected=false": {
+      "model": "hearth_and_timber:block/fan_palm_support_reinforced_flipped",
       "y": 270
     },
-    "reinforced=true,facing=east": {
+    "reinforced=true,facing=west,connected=true": {
+      "model": "hearth_and_timber:block/fan_palm_support_connected_reinforced_flipped",
+      "y": 270
+    },
+    "reinforced=true,facing=east,connected=false": {
       "model": "hearth_and_timber:block/fan_palm_support_reinforced",
+      "y": 90
+    },
+    "reinforced=true,facing=east,connected=true": {
+      "model": "hearth_and_timber:block/fan_palm_support_connected_reinforced",
       "y": 90
     },
     "reinforced=false,facing=north,connected=false,rest=true,extended=false": {

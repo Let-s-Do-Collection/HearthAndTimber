@@ -112,9 +112,6 @@
   "block.hearth_and_timber.patchwork_shingle_slab": "拼布木瓦台阶",
   "block.hearth_and_timber.patchwork_shingle_stairs": "拼布木瓦楼梯",
   "block.hearth_and_timber.patchwork_shingles": "拼布木瓦",
-  "block.hearth_and_timber.shingle_roof_block": "木瓦屋顶",
-  "block.hearth_and_timber.shingle_roof_slab": "木瓦屋顶台阶",
-  "block.hearth_and_timber.shingle_roof_stairs": "木瓦屋顶楼梯",
   "block.hearth_and_timber.sliding_barn_door": "滑动谷仓门",
   "block.hearth_and_timber.sliding_hayloft_door": "滑动干草阁楼门",
   "block.hearth_and_timber.sliding_stable_door": "滑动马厩门",
@@ -202,7 +199,7 @@
 
   "tooltip.hearth_and_timber.board.info_0": "可以使用相同方块堆叠分层。",
   "tooltip.hearth_and_timber.board.info_1": "使用斧头移除分层。",
-  "tooltip.hearth_and_timber.railing.info_0": "使用斧头右键点击切换不同阶段。",
+  "tooltip.hearth_and_timber.railing.hint": "§e[右键]§r 使用斧头：切换阶段",
   "tooltip.hearth_and_timber.rubble.info_0": "可以使用镐挖掘移除生石灰，露出下方的碎石。",
   "tooltip.hearth_and_timber.rubble.info_1": "使用生石灰可以将其恢复到之前的碎石状态。",
   "tooltip.hearth_and_timber.sliding_door.info_0": "使用任何木板右键点击可以重新着色。",

@@ -1,119 +1,86 @@
-![Hearth & Timber](https://cdn.modrinth.com/data/cached_images/73b7d4450f5231301b4e93a67195ddc282d91509.png)
-
-<br>
-
 <p align="center">
-  <strong>Terrific Trims & Serious Supports</strong>
+  <img src="https://lets-do.ch/assets/mod-logos/hearth_and_timber.webp" width="60%" alt="Hearth & Timber">
 </p>
 
 <p align="center">
-  <em>The mod inspired by the desire to detail buildings</em>
+  <strong>Terrific Trims & Serious Supports</strong><br>
+  <em>Building Details of the Let’s Do collection</em>
 </p>
 
 <br>
 
 <p align="center">
-  <em>"You lay the foundation, we do the rest"</em>
+  <em>"You lay the foundation, we do the rest."</em>
 </p>
 
+Hearth & Timber adds detail blocks for the outside and the structure of your builds: supports and railings, timber frames, window casings, sliding doors, thatch roofs and plaster walls.<br>
 <br>
-
-Hearth & Timber adds a variety of simple yet intricate ways to add extra details to your already beautiful builds. Pull up the support beams, add the railings, trim your windows. That's personal flair right there.
-
+Brace a balcony with supports, lay boards on top, frame the walls with timber, put a flower pot on the windowsill and let the thatch dry.<br>
 <br>
+Furniture takes care of the interior, Hearth & Timber covers the walls, roof and frame around it.
 
-Make your builds exactly how you want. Listen to your heart.
+<br><br>
 
-<br>
+## Supports & Railings
 
-Hearth & Timber is Furniture's brother within the Let's Do collection and serves to detail the exterior and structural aesthetic of the interior while Furniture does the decor. Team work makes the dream work.
-
-<br>
-
-## Structural Integrity
-
-<br>
-
-- A variety of supports to make your structures look up to code  
-- Some railings to fit on your balconies  
-- Use an axe or a pickaxe to switch between stages  
+- Supports in several stages, switched with an Axe
+- Boards that stack in layers and reinforce Supports
+- Railings in four stages, from full height to no handrail
+- Beams and Pillars
+- Framework, a weaker but cheaper scaffolding
 
 <br>
 
-If it falls, it was a design choice.
+## Frames & Windows
+
+- Timber Frames in grid, cross and diagonal patterns, filled with any full block
+- Timber Frame Stairs, Foundations, Base Trims and Base Skirts
+- Window Casings that connect to each other, with an optional Flower Pot on the sill
+- Wooden Windows and Window Panes
 
 <br>
 
-## Framing and Trimming
+## Roofs & Walls
+
+- Wooden, Terracotta and Patchwork Shingles
+- Thatch that dries over time in four stages and can be waxed with Honeycomb
+- Plaster in all 16 colors
+- Rubblestone in four stages, chipped with a Pickaxe and restored with Quicklime
+- Splitstone and Mossy Splitstone, turned into paths with a Pickaxe
 
 <br>
 
-- A variety of frames that give that medieval frame effect, as well as frames that allow for new shapes and the creation of vertical slabs  
-- Trims to give your windows and doors a modular finishing touch with the ability to create a windowsill as well by adding a flowerpot to the trim attached to your window  
-- Framework, a weaker yet easier to craft version of scaffolding for vertical advantages  
+## Sliding Doors
+
+- Barn, Hayloft and Stable Doors
+- Recolored with any Plank Block, reinforced with an Iron Ingot
 
 <br>
 
-It would seem that I've been... *framed.*
+## Wood Variants
 
-<br>
+- Oak, Spruce, Birch, Jungle, Acacia, Dark Oak, Mangrove, Cherry and Pale Oak
+- Shingles, Supports, Railings, Window Casings and more for woods from Beachparty, Meadow, Vinery, Alpine Whispers and Blooming Nature
 
-## Decorative Elements
-
-<br>
-
-- New wooden windows and panes  
-- Sliding doors in three different sizes, adaptable by right-clicking them with any vanilla plank as well as an iron ingot  
-- Thatch with four different controllable stages  
-- Plaster, available in all 16 colors  
-- A diverse assortment of wooden, terracotta, and patchwork shingles  
-- A small variety of new stonetypes  
-
-<br>
-
-<p align="center">
-  <strong>Hoist the supports.</strong>
-</p>
-
-<p align="center">
-  <strong>Install the railings.</strong>
-</p>
-
-<p align="center">
-  <strong>Still fall off that cliff you didn't quite see.</strong>
-</p>
-
-<br>
+<br><br>
 
 <p align="center">
   <em>Dedicated to MissLilitu</em>
 </p>
 
-<br>
+<br><br>
 
-<div align="center">
-
-# The Let’s Do Collection
-
-<br>
-
-<a href="https://lets-do.ch/mods/">
-  <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="350" alt="The Let’s Do Collection">
-</a>
-
-<br>
-
-# Support & Community
-
-</div>
-
-<br>
+<h2 align="center">The Let’s Do Collection</h2>
 
 <p align="center">
-  Let’s Do grows through its community.
+  <a href="https://lets-do.ch/mods/" target="_blank" rel="noopener noreferrer">
+    <img src="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection/raw/main/LOGO.png?raw=true" width="420" alt="The Let’s Do Collection">
+  </a>
 </p>
 
-<br>
+<br><br>
+
+<h2 align="center">Support &amp; Community</h2>
 
 <p align="center">
   <a href="https://github.com/Let-s-Do-Collection/Let-s-Do-Collection">GitHub</a> •

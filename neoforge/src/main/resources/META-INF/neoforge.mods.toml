@@ -1,6 +1,6 @@
 modLoader = "javafml"
 loaderVersion = "[4,)"
-license = "Custom"
+license = "All Rights Reserved"
 issueTrackerURL = "https://github.com/satisfyu/Let-s-Do-Hub"
 
 [[mods]]
@@ -11,7 +11,7 @@ authors = "satisfy"
 logoFile = "pack.png"
 displayURL = "https://www.lets-do.ch"
 description = '''
-Bring warmth and rustic charm to your world with Hearth & Timber! Discover timbered walls, sturdy barn doors, rustic beams, and countryside paths to create the perfect homestead.
+Detail blocks for your builds: supports and railings, timber frames, window casings, sliding doors, thatch, plaster in all 16 colors and wooden, terracotta and patchwork shingles.
 
 Website: https://www.lets-do.ch
 Wiki: https://lets-do.ch/wiki/hearth-and-timber/
@@ -43,6 +43,13 @@ side = "BOTH"
 [[dependencies.hearth_and_timber]]
 modId = "foundation"
 type = "required"
-versionRange = "[1.0.6,)"
+versionRange = "[1.1.0,)"
 ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.hearth_and_timber]]
+modId = "farm_and_charm"
+type = "optional"
+versionRange = "[1.0.0,)"
+ordering = "NONE"
 side = "BOTH"

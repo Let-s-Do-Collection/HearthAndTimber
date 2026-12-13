@@ -4,11 +4,13 @@ import net.minecraft.Util;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +20,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
@@ -84,6 +87,16 @@ public class SupportBlock extends Block {
         VoxelShape base = Shapes.empty();
         base = Shapes.join(base, Shapes.box(0.3125, 0.0, 0.875, 0.6875, 1.0, 1.0), BooleanOp.OR);
         base = Shapes.join(base, Shapes.box(0.3125, 0.625, 0.0, 0.6875, 1.0, 0.875), BooleanOp.OR);
+        base = Shapes.join(base, Shapes.box(0.0, 0.75, 0.0, 0.3125, 1.0, 1.0), BooleanOp.OR);
+        base = Shapes.join(base, Shapes.box(0.6875, 0.75, 0.0, 1.0, 1.0, 1.0), BooleanOp.OR);
+        for (Direction dir : Direction.Plane.HORIZONTAL.stream().toList()) {
+            map.put(dir, GeneralUtil.rotateShape(Direction.NORTH, dir, base));
+        }
+    });
+
+    private static final Map<Direction, VoxelShape> SHAPE_CONNECTED_REINFORCED = Util.make(new HashMap<>(), map -> {
+        VoxelShape base = Shapes.empty();
+        base = Shapes.join(base, Shapes.box(0.3125, 0.625, 0.0, 0.6875, 1.0, 1.0), BooleanOp.OR);
         base = Shapes.join(base, Shapes.box(0.0, 0.75, 0.0, 0.3125, 1.0, 1.0), BooleanOp.OR);
         base = Shapes.join(base, Shapes.box(0.6875, 0.75, 0.0, 1.0, 1.0, 1.0), BooleanOp.OR);
         for (Direction dir : Direction.Plane.HORIZONTAL.stream().toList()) {
@@ -168,16 +181,26 @@ public class SupportBlock extends Block {
     @Override
     public @NotNull VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction facing = state.getValue(FACING);
+        if (state.getValue(REINFORCED)) {
+            return (state.getValue(CONNECTED) ? SHAPE_CONNECTED_REINFORCED : SHAPE_REINFORCED).get(facing);
+        }
         if (state.getValue(EXTENDED)) {
             return SHAPE_EXTENDED.get(facing);
         }
         if (!state.getValue(REST)) {
             return SHAPE_NO_REST.get(facing);
         }
-        if (state.getValue(REINFORCED)) {
-            return SHAPE_REINFORCED.get(facing);
-        }
         return (state.getValue(CONNECTED) ? SHAPE_CONNECTED : SHAPE_SINGLE).get(facing);
+    }
+
+    private Item getBoardItem() {
+        ResourceLocation id = BuiltInRegistries.BLOCK.getKey(this);
+        String path = id.getPath();
+        if (!path.endsWith("_support")) {
+            return Items.AIR;
+        }
+        ResourceLocation boardId = ResourceLocation.fromNamespaceAndPath(id.getNamespace(), path.substring(0, path.length() - "_support".length()) + "_board");
+        return BuiltInRegistries.ITEM.get(boardId);
     }
 
     private boolean isSameSupportFacing(BlockState state, Direction facing) {
@@ -203,19 +226,29 @@ public class SupportBlock extends Block {
         Item item = stack.getItem();
 
         if (Block.byItem(item) instanceof WoodenBoardBlock) {
-            if (state.getValue(EXTENDED)) {
+            boolean canReinforce = state.getValue(REINFORCED) || (!state.getValue(EXTENDED) && state.getValue(REST));
+            if (!canReinforce || item != getBoardItem()) {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
             if (!level.isClientSide) {
                 boolean wasReinforced = state.getValue(REINFORCED);
-                boolean newReinforced = !wasReinforced;
-                level.setBlock(pos, state.setValue(REINFORCED, newReinforced), 3);
+                level.setBlock(pos, state.setValue(REINFORCED, !wasReinforced), 3);
+                if (!player.getAbilities().instabuild) {
+                    if (wasReinforced) {
+                        ItemStack board = new ItemStack(item);
+                        if (!player.getInventory().add(board)) {
+                            player.drop(board, false);
+                        }
+                    } else {
+                        stack.shrink(1);
+                    }
+                }
                 level.playSound(null, pos, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (!(item instanceof AxeItem)) {
+        if (!(item instanceof AxeItem) || state.getValue(REINFORCED)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
 

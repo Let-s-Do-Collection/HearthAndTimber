@@ -1,16 +1,14 @@
 package net.satisfy.hearth_and_timber.core.block;
 
+import net.minecraft.ChatFormatting;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.Style;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -133,6 +131,12 @@ public class RailingBlock extends Block implements SimpleWaterloggedBlock {
             return rotateHalfShape(f);
         }
 
+        if (size == Size.NO_HANDLE) {
+            if (s == StairsShape.INNER_LEFT || s == StairsShape.INNER_RIGHT) return rotateInnerNoHandleShape(f, s);
+            if (s == StairsShape.OUTER_LEFT || s == StairsShape.OUTER_RIGHT) return rotateOuterNoHandleShape(f, s);
+            return rotateNoHandleShape(f);
+        }
+
         if (size == Size.QUARTER) {
             if (s == StairsShape.INNER_LEFT || s == StairsShape.INNER_RIGHT) return rotateInnerQuarterShape(f, s);
             if (s == StairsShape.OUTER_LEFT || s == StairsShape.OUTER_RIGHT) return rotateOuterQuarterShape(f, s);
@@ -165,6 +169,37 @@ public class RailingBlock extends Block implements SimpleWaterloggedBlock {
                 {0, 0.25, 0, 1, 0.5, 0.25}
         };
         return buildRotated(boxes, (rot + 2) & 3);
+    }
+
+    private static VoxelShape rotateNoHandleShape(int rot) {
+        double[][] boxes = {
+                {0.75, 0, 0, 0.9375, 1, 0.1875},
+                {0.0625, 0, 0, 0.25, 1, 0.1875},
+                {0.40625, 0, 0, 0.59375, 1, 0.1875}
+        };
+        return buildRotated(boxes, (rot + 2) & 3);
+    }
+
+    private static VoxelShape rotateInnerNoHandleShape(int rot, StairsShape s) {
+        double[][] boxes = {
+                {0.75, 0, 0, 0.9375, 1, 0.1875},
+                {0, 0, 0.75, 0.1875, 1, 0.9375},
+                {0.0625, 0, 0.0625, 0.25, 1, 0.25},
+                {0.40625, 0, 0, 0.59375, 1, 0.1875},
+                {0, 0, 0.40625, 0.1875, 1, 0.59375}
+        };
+        int baseRot = rotFromSouth(rot);
+        int finalRot = s == StairsShape.INNER_RIGHT ? (baseRot + 1) & 3 : baseRot;
+        return buildRotated(boxes, finalRot);
+    }
+
+    private static VoxelShape rotateOuterNoHandleShape(int rot, StairsShape s) {
+        double[][] boxes = {
+                {0.0625, 0, 0.0625, 0.25, 1, 0.25}
+        };
+        int baseRot = rotFromSouth(rot);
+        int finalRot = s == StairsShape.OUTER_RIGHT ? (baseRot + 1) & 3 : baseRot;
+        return buildRotated(boxes, finalRot);
     }
 
     private static VoxelShape rotateInnerHalfShape(int rot, StairsShape s) {
@@ -356,7 +391,7 @@ public class RailingBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     public enum Size implements StringRepresentable {
-        FULL, HALF, QUARTER;
+        FULL, HALF, QUARTER, NO_HANDLE;
 
         public @NotNull String getSerializedName() {
             return name().toLowerCase();
@@ -366,18 +401,12 @@ public class RailingBlock extends Block implements SimpleWaterloggedBlock {
     private static Size nextSize(Size s) {
         if (s == Size.FULL) return Size.HALF;
         if (s == Size.HALF) return Size.QUARTER;
+        if (s == Size.QUARTER) return Size.NO_HANDLE;
         return Size.FULL;
     }
 
     @Override
     public void appendHoverText(ItemStack itemStack, Item.TooltipContext tooltipContext, List<Component> list, TooltipFlag tooltipFlag) {
-        int beige = 0xF5DEB3;
-        int gold = 0xFFD700;
-        if (!Screen.hasShiftDown()) {
-            Component key = Component.literal("[SHIFT]").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(gold)));
-            list.add(Component.translatable("tooltip.hearth_and_timber.tooltip_information.hold", key).withStyle(Style.EMPTY.withColor(TextColor.fromRgb(beige))));
-            return;
-        }
-        list.add(Component.translatable("tooltip.hearth_and_timber.railing.info_0").withStyle(Style.EMPTY.withColor(TextColor.fromRgb(beige))));
+        list.add(Component.translatable("tooltip.hearth_and_timber.railing.hint").withStyle(ChatFormatting.GRAY));
     }
 }

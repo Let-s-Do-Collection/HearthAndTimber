@@ -7,12 +7,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item.TooltipContext;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -27,7 +27,7 @@ public interface IRubbleMasonry {
 
     default ItemInteractionResult handleInteraction(BlockState blockState, Level level, BlockPos position, Player player, InteractionHand hand, BlockHitResult hitResult) {
         ItemStack heldStack = player.getItemInHand(hand);
-        if (heldStack.is(Items.IRON_PICKAXE) || heldStack.is(Items.STONE_PICKAXE) || heldStack.is(Items.DIAMOND_PICKAXE) || heldStack.is(Items.NETHERITE_PICKAXE) || heldStack.is(Items.GOLDEN_PICKAXE)) {
+        if (heldStack.is(ItemTags.PICKAXES)) {
             Block nextBlock = getNextBlock() == null ? null : getNextBlock().get();
             if (nextBlock != null) {
                 if (!level.isClientSide) {

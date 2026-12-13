@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
+    "hearth_and_timber:framework_extension",
     "hearth_and_timber:oak_beam",
     "hearth_and_timber:spruce_beam",
     "hearth_and_timber:birch_beam",

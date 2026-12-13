@@ -3,7 +3,7 @@
   "id": "hearth_and_timber",
   "version": "${version}",
   "name": "[Let's Do] Hearth & Timber",
-  "description": "Bring warmth and rustic charm to your world with Hearth & Timber! Discover timbered walls, sturdy barn doors, rustic beams, and countryside paths to create the perfect homestead.",
+  "description": "Detail blocks for your builds: supports and railings, timber frames, window casings, sliding doors, thatch, plaster in all 16 colors and wooden, terracotta and patchwork shingles.",
   "authors": [
     "satisfy"
   ],
@@ -13,7 +13,7 @@
     "sources": "https://github.com/Let-s-Do-Collection/HearthAndTimber",
     "issues": "https://github.com/satisfyu/Let-s-Do-Hub"
   },
-  "license": "Custom",
+  "license": "All Rights Reserved",
   "icon": "pack.png",
   "environment": "*",
   "entrypoints": {
@@ -30,9 +30,9 @@
   "depends": {
     "fabricloader": ">=0.16.14",
     "fabric-api": "*",
-    "minecraft": "~1.21.1",
+    "minecraft": "1.21.1",
     "architectury": ">=13.0.8",
-    "foundation": ">=1.0.6"
+    "foundation": ">=1.1.0"
   },
   "suggests": {
     "farm_and_charm": ">=1.0.0"

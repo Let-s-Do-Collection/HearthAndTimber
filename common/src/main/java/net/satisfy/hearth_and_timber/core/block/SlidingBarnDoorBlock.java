@@ -22,6 +22,7 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -126,8 +127,8 @@ public class SlidingBarnDoorBlock extends BaseEntityBlock {
     public @NotNull BlockState playerWillDestroy(Level level, BlockPos position, BlockState state, Player player) {
         if (!level.isClientSide) {
             BlockPos origin = resolveOrigin(position, state);
-            if (!player.isCreative()) {
-                popResource(level, origin, new ItemStack(asItem()));
+            if (player.isCreative() && level.getBlockEntity(origin) instanceof SlidingDoorBlockEntity door) {
+                door.skipDrops();
             }
             Direction direction = state.getValue(FACING);
             HingeSide hinge = state.getValue(HINGE);
@@ -152,6 +153,10 @@ public class SlidingBarnDoorBlock extends BaseEntityBlock {
     public void onRemove(BlockState state, Level level, BlockPos position, BlockState newState, boolean isMoving) {
         if (!level.isClientSide && state.getBlock() != newState.getBlock()) {
             BlockPos origin = resolveOrigin(position, state);
+            if (position.equals(origin) && level.getBlockEntity(position) instanceof SlidingDoorBlockEntity door && door.shouldDrop()) {
+                popResource(level, position, new ItemStack(asItem()));
+                if (door.isReinforced()) popResource(level, position, new ItemStack(Items.IRON_INGOT));
+            }
             Direction direction = state.getValue(FACING);
             HingeSide hinge = state.getValue(HINGE);
             Direction lateral = lateralDirection(direction, hinge);
@@ -360,10 +365,15 @@ public class SlidingBarnDoorBlock extends BaseEntityBlock {
     @Override
     public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
         if (type != EntityTypeRegistry.SLIDING_DOOR_BLOCK_ENTITY.get()) return null;
-        if (level.isClientSide) return null;
-        return (srv, pos, st, be) -> {
-            if (be instanceof SlidingDoorBlockEntity e) SlidingDoorBlockEntity.serverTick(srv, pos, st, e);
+        return (tickLevel, pos, st, be) -> {
+            if (be instanceof SlidingDoorBlockEntity e) SlidingDoorBlockEntity.tick(tickLevel, pos, st, e);
         };
+    }
+
+    @Override
+    protected @NotNull BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        if (!state.canSurvive(level, pos)) return Blocks.AIR.defaultBlockState();
+        return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
 
     public enum Quarter implements StringRepresentable {
@@ -403,9 +413,7 @@ public class SlidingBarnDoorBlock extends BaseEntityBlock {
         if (plankState.is(Blocks.JUNGLE_PLANKS)) return "jungle";
         if (plankState.is(Blocks.ACACIA_PLANKS)) return "acacia";
         if (plankState.is(Blocks.DARK_OAK_PLANKS)) return "dark_oak";
-        if (plankState.is(Blocks.CHERRY_PLANKS)) return "cherry";
         if (plankState.is(Blocks.MANGROVE_PLANKS)) return "mangrove";
-        if (plankState.is(Blocks.BAMBOO_PLANKS)) return "bamboo";
         if (plankState.is(Blocks.CRIMSON_PLANKS)) return "crimson";
         if (plankState.is(Blocks.WARPED_PLANKS)) return "warped";
         return null;
@@ -418,9 +426,7 @@ public class SlidingBarnDoorBlock extends BaseEntityBlock {
             case "jungle" -> Blocks.JUNGLE_PLANKS.defaultBlockState();
             case "acacia" -> Blocks.ACACIA_PLANKS.defaultBlockState();
             case "dark_oak" -> Blocks.DARK_OAK_PLANKS.defaultBlockState();
-            case "cherry" -> Blocks.CHERRY_PLANKS.defaultBlockState();
             case "mangrove" -> Blocks.MANGROVE_PLANKS.defaultBlockState();
-            case "bamboo" -> Blocks.BAMBOO_PLANKS.defaultBlockState();
             case "crimson" -> Blocks.CRIMSON_PLANKS.defaultBlockState();
             case "warped" -> Blocks.WARPED_PLANKS.defaultBlockState();
             default -> Blocks.SPRUCE_PLANKS.defaultBlockState();

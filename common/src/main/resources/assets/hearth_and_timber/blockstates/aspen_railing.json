@@ -224,6 +224,81 @@
     "facing=east,shape=outer_right,size=quarter": {
       "model": "hearth_and_timber:block/aspen_railing_outer_quarter",
       "y": 180
+    },
+    "facing=north,shape=straight,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_no_handle"
+    },
+    "facing=south,shape=straight,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_no_handle",
+      "y": 180
+    },
+    "facing=west,shape=straight,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_no_handle",
+      "y": 270
+    },
+    "facing=east,shape=straight,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_no_handle",
+      "y": 90
+    },
+    "facing=north,shape=inner_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle"
+    },
+    "facing=south,shape=inner_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 180
+    },
+    "facing=west,shape=inner_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 270
+    },
+    "facing=east,shape=inner_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 90
+    },
+    "facing=north,shape=inner_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 90
+    },
+    "facing=south,shape=inner_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 270
+    },
+    "facing=west,shape=inner_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle"
+    },
+    "facing=east,shape=inner_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_inner_no_handle",
+      "y": 180
+    },
+    "facing=north,shape=outer_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle"
+    },
+    "facing=south,shape=outer_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 180
+    },
+    "facing=west,shape=outer_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 270
+    },
+    "facing=east,shape=outer_left,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 90
+    },
+    "facing=north,shape=outer_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 90
+    },
+    "facing=south,shape=outer_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 270
+    },
+    "facing=west,shape=outer_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle"
+    },
+    "facing=east,shape=outer_right,size=no_handle": {
+      "model": "hearth_and_timber:block/aspen_railing_outer_no_handle",
+      "y": 180
     }
   }
 }

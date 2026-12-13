@@ -3,7 +3,7 @@
     {
       "when": {
         "facing": "north",
-        "top": true
+        "frame": "top|top_bottom|top_left|top_bottom_left|top_right|top_bottom_right|top_left_right|top_bottom_left_right|top_inner_bl|top_right_inner_bl|top_inner_br|top_left_inner_br|top_inner_bl_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_top"
@@ -12,7 +12,7 @@
     {
       "when": {
         "facing": "north",
-        "bottom": true
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|bottom_right|top_bottom_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_bottom"
@@ -21,7 +21,7 @@
     {
       "when": {
         "facing": "north",
-        "left": true
+        "frame": "left|top_left|bottom_left|top_bottom_left|left_right|top_left_right|bottom_left_right|top_bottom_left_right|left_inner_tr|bottom_left_inner_tr|left_inner_br|top_left_inner_br|left_inner_tr_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_left"
@@ -30,7 +30,7 @@
     {
       "when": {
         "facing": "north",
-        "right": true
+        "frame": "right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_right"
@@ -38,8 +38,44 @@
     },
     {
       "when": {
+        "facing": "north",
+        "frame": "top|top_bottom|left|top_left|bottom_left|top_bottom_left|top_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|open_inner_tl|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tl_tr_bl|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frame": "top|top_bottom|top_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|open_inner_tr|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|top_inner_br|top_left_inner_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_right"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frame": "bottom|top_bottom|left|top_left|bottom_left|top_bottom_left|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|open_inner_bl|top_inner_bl|right_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|left_inner_br|top_left_inner_br|left_inner_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_left"
+      }
+    },
+    {
+      "when": {
+        "facing": "north",
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_br|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_right"
+      }
+    },
+    {
+      "when": {
         "facing": "east",
-        "top": true
+        "frame": "top|top_bottom|top_left|top_bottom_left|top_right|top_bottom_right|top_left_right|top_bottom_left_right|top_inner_bl|top_right_inner_bl|top_inner_br|top_left_inner_br|top_inner_bl_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_top",
@@ -49,7 +85,7 @@
     {
       "when": {
         "facing": "east",
-        "bottom": true
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|bottom_right|top_bottom_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_bottom",
@@ -59,7 +95,7 @@
     {
       "when": {
         "facing": "east",
-        "left": true
+        "frame": "left|top_left|bottom_left|top_bottom_left|left_right|top_left_right|bottom_left_right|top_bottom_left_right|left_inner_tr|bottom_left_inner_tr|left_inner_br|top_left_inner_br|left_inner_tr_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_left",
@@ -69,7 +105,7 @@
     {
       "when": {
         "facing": "east",
-        "right": true
+        "frame": "right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_right",
@@ -78,8 +114,48 @@
     },
     {
       "when": {
+        "facing": "east",
+        "frame": "top|top_bottom|left|top_left|bottom_left|top_bottom_left|top_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|open_inner_tl|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tl_tr_bl|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frame": "top|top_bottom|top_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|open_inner_tr|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|top_inner_br|top_left_inner_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frame": "bottom|top_bottom|left|top_left|bottom_left|top_bottom_left|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|open_inner_bl|top_inner_bl|right_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|left_inner_br|top_left_inner_br|left_inner_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_left",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "facing": "east",
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_br|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_right",
+        "y": 90
+      }
+    },
+    {
+      "when": {
         "facing": "south",
-        "top": true
+        "frame": "top|top_bottom|top_left|top_bottom_left|top_right|top_bottom_right|top_left_right|top_bottom_left_right|top_inner_bl|top_right_inner_bl|top_inner_br|top_left_inner_br|top_inner_bl_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_top",
@@ -89,7 +165,7 @@
     {
       "when": {
         "facing": "south",
-        "bottom": true
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|bottom_right|top_bottom_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_bottom",
@@ -99,7 +175,7 @@
     {
       "when": {
         "facing": "south",
-        "left": true
+        "frame": "left|top_left|bottom_left|top_bottom_left|left_right|top_left_right|bottom_left_right|top_bottom_left_right|left_inner_tr|bottom_left_inner_tr|left_inner_br|top_left_inner_br|left_inner_tr_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_left",
@@ -109,7 +185,7 @@
     {
       "when": {
         "facing": "south",
-        "right": true
+        "frame": "right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_right",
@@ -118,8 +194,48 @@
     },
     {
       "when": {
+        "facing": "south",
+        "frame": "top|top_bottom|left|top_left|bottom_left|top_bottom_left|top_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|open_inner_tl|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tl_tr_bl|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frame": "top|top_bottom|top_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|open_inner_tr|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|top_inner_br|top_left_inner_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frame": "bottom|top_bottom|left|top_left|bottom_left|top_bottom_left|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|open_inner_bl|top_inner_bl|right_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|left_inner_br|top_left_inner_br|left_inner_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_left",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "facing": "south",
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_br|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_right",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "facing": "west",
-        "top": true
+        "frame": "top|top_bottom|top_left|top_bottom_left|top_right|top_bottom_right|top_left_right|top_bottom_left_right|top_inner_bl|top_right_inner_bl|top_inner_br|top_left_inner_br|top_inner_bl_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_top",
@@ -129,7 +245,7 @@
     {
       "when": {
         "facing": "west",
-        "bottom": true
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|bottom_right|top_bottom_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_bottom",
@@ -139,7 +255,7 @@
     {
       "when": {
         "facing": "west",
-        "left": true
+        "frame": "left|top_left|bottom_left|top_bottom_left|left_right|top_left_right|bottom_left_right|top_bottom_left_right|left_inner_tr|bottom_left_inner_tr|left_inner_br|top_left_inner_br|left_inner_tr_br"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_left",
@@ -149,10 +265,50 @@
     {
       "when": {
         "facing": "west",
-        "right": true
+        "frame": "right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl"
       },
       "apply": {
         "model": "hearth_and_timber:block/arolla_pine_window_casing_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frame": "top|top_bottom|left|top_left|bottom_left|top_bottom_left|top_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|open_inner_tl|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tl_tr_bl|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frame": "top|top_bottom|top_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|right_inner_tl|bottom_right_inner_tl|open_inner_tr|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|open_inner_tl_tr|bottom_inner_tl_tr|top_inner_bl|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|top_inner_br|top_left_inner_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|top_inner_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_top_right",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frame": "bottom|top_bottom|left|top_left|bottom_left|top_bottom_left|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|bottom_right_inner_tl|bottom_inner_tr|left_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|open_inner_bl|top_inner_bl|right_inner_bl|top_right_inner_bl|open_inner_tl_bl|right_inner_tl_bl|open_inner_tr_bl|open_inner_tl_tr_bl|left_inner_br|top_left_inner_br|left_inner_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_left",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "facing": "west",
+        "frame": "bottom|top_bottom|bottom_left|top_bottom_left|right|top_right|bottom_right|top_bottom_right|left_right|top_left_right|bottom_left_right|top_bottom_left_right|bottom_inner_tl|right_inner_tl|bottom_right_inner_tl|bottom_inner_tr|bottom_left_inner_tr|bottom_inner_tl_tr|right_inner_bl|top_right_inner_bl|right_inner_tl_bl|open_inner_br|top_inner_br|left_inner_br|top_left_inner_br|open_inner_tl_br|open_inner_tr_br|left_inner_tr_br|open_inner_tl_tr_br|open_inner_bl_br|top_inner_bl_br|open_inner_tl_bl_br|open_inner_tr_bl_br|open_inner_tl_tr_bl_br"
+      },
+      "apply": {
+        "model": "hearth_and_timber:block/arolla_pine_window_casing_corner_bottom_right",
         "y": 270
       }
     }
