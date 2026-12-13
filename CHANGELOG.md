@@ -37,7 +37,7 @@
 * Foundation is no longer bundled inside the mod. It is now a separate required download that Modrinth and CurseForge install automatically
 * The creative tab tooltip now has a colored frame and shows the mod id, like the other Let's Do mods
 * Boards no longer reinforce extended Supports or Supports without the brace, they are placed normally instead
-* Existing Window Casings lose empty Flower Pots and bottoms toggled with an Axe after updating, and show their full frame until a block next to them changes
+* Existing Window Casings update their frame automatically the first time they are loaded. Empty Flower Pots and bottoms toggled with an Axe are not carried over
 
 ***
 

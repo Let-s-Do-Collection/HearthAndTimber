@@ -287,11 +287,21 @@ public class WindowCasingBlock extends Block implements SimpleWaterloggedBlock, 
         super.onRemove(state, level, pos, newState, movedByPiston);
     }
 
+    public void migrateLegacy(Level level, BlockPos pos, BlockState state, WindowCasingBlockEntity windowCasingBlockEntity) {
+        if (windowCasingBlockEntity.hasPot() && hasSameBelow(level, pos, state.getValue(FACING))) {
+            windowCasingBlockEntity.setBottomToggled(true);
+        }
+        BlockState updated = updateConnections(state, level, pos);
+        if (updated != state) {
+            level.setBlock(pos, updated, Block.UPDATE_CLIENTS);
+        }
+        level.sendBlockUpdated(pos, updated, updated, Block.UPDATE_CLIENTS);
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new WindowCasingBlockEntity(pos, state);
     }
-
     @Override
     public @NotNull VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         Direction facing = state.getValue(FACING);
